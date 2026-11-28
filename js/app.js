@@ -23,6 +23,8 @@
   $("meta[name=theme-color]").content = N.colores.fondo;
   $("#logo").innerHTML = /[./]/.test(N.logo) ? `<img src="${N.logo}" alt="">` : N.logo;
   $("#brand").textContent = N.nombre; $("#eslogan").textContent = N.eslogan; $("#titulo").textContent = N.titulo || N.nombre;
+  function fit() { const h = $("#titulo"); h.style.fontSize = ""; const lim = h.parentNode.clientWidth * (innerWidth >= 900 ? 1.08 : .94), w = h.getBoundingClientRect().width; if (w > lim) h.style.fontSize = parseFloat(getComputedStyle(h).fontSize) * lim / w + "px"; }
+  fit(); addEventListener("resize", fit); addEventListener("load", fit);
 
   /* ---------- Estado ---------- */
   let cart = [], f = { entrega: "retiro", cliente: "", dir: "", ref: "", pago: PAGOS[0], hora: HORAS[0] };
@@ -53,15 +55,22 @@
   const stage = $("#stage"), table = $("#table");
   stage.style.setProperty("--pk", Math.min(.3, .6 * Math.sin(Math.PI / n)));
   if (N.plato === false) table.classList.add("free");
-  table.innerHTML = T.map((p, i) => `<div class="plate" data-i="${i}" style="--a:${i * step}deg"><div class="pi${p.foto ? "" : " noimg"}" data-e="${p.emoji || "🌮"}">${p.foto ? `<img src="${p.foto}" alt="${p.nombre}" draggable="false" onerror="this.parentNode.classList.add('noimg')">` : ""}</div></div>`).join("");
+  table.innerHTML = T.map((p, i) => `<div class="plate" data-i="${i}" style="--a:${i * step}deg"><div class="ct"><div class="lf"><div class="pi${p.foto ? "" : " noimg"}" data-e="${p.emoji || "🌮"}">${p.foto ? `<img src="${p.foto}" alt="${p.nombre}" draggable="false" onerror="this.parentNode.classList.add('noimg')">` : ""}</div></div></div></div>`).join("");
   $("#dots").innerHTML = T.map((_, i) => `<i data-i="${i}"></i>`).join("");
   const plates = [...table.children];
-  let idx = 0, rot = 180;
+  let idx = 0, rot = 180, gi = 0, gc = "";
+  stage.insertAdjacentHTML("afterbegin", '<div class="gl"></div><div class="gl"></div>');
+  const gls = stage.querySelectorAll(".gl");
+  function glow(c) { if (c === gc) return; gc = c; gi = 1 - gi; gls[gi].style.setProperty("--g", c); gls[gi].classList.add("on"); gls[1 - gi].classList.remove("on"); }
+  function place() {
+    table.style.transform = `rotateX(55deg) rotateZ(${rot}deg)`;
+    plates.forEach((el, k) => { el.firstChild.style.transform = `rotateZ(${-(k * step + rot)}deg)`; });
+  }
   function apply() {
     const p = T[idx], c = $("#dcard");
-    table.style.setProperty("--rot", rot + "deg");
-    plates.forEach((el, k) => el.style.setProperty("--lift", k === idx ? 1 : 0));
-    stage.style.setProperty("--glow", p.color || N.colores.acento);
+    place();
+    plates.forEach((el, k) => el.classList.toggle("on", k === idx));
+    glow(p.color || N.colores.acento);
     document.querySelectorAll(".dots i").forEach((d, k) => d.classList.toggle("on", k === idx));
     c.classList.add("fade");
     setTimeout(() => {
@@ -82,7 +91,7 @@
   sc.addEventListener("click", e => { if (moved) return; const pl = e.target.closest(".plate"); if (!pl) return; +pl.dataset.i === idx ? openItem(T[idx].id) : go(+pl.dataset.i); });
   $("#dAdd").onclick = () => { addLine(T[idx].id, 1, [], ""); toast("Agregado ✓"); };
   $("#dMore").onclick = () => openItem(T[idx].id);
-  $("#embers").innerHTML = Array.from({ length: 18 }, () => `<i style="left:${Math.random() * 100}%;width:${2 + Math.random() * 4}px;height:${2 + Math.random() * 4}px;animation-duration:${6 + Math.random() * 8}s;animation-delay:${-Math.random() * 10}s"></i>`).join("");
+  $("#embers").innerHTML = Array.from({ length: 12 }, () => `<i style="left:${Math.random() * 100}%;width:${2 + Math.random() * 4}px;height:${2 + Math.random() * 4}px;animation-duration:${6 + Math.random() * 8}s;animation-delay:${-Math.random() * 10}s"></i>`).join("");
 
   /* ---------- Carta ---------- */
   const cats = ["Todo", ...new Set(ALL.map(p => p.cat).filter(Boolean))];
@@ -189,7 +198,7 @@
   /* ---------- Movimiento + arranque ---------- */
   const io = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
   document.querySelectorAll(".rv").forEach(el => reduce ? el.classList.add("in") : io.observe(el));
-  grid("Todo"); refresh(); apply();
+  grid("Todo"); refresh(); rot = 100; place(); void table.offsetWidth; rot = 180; apply();
   addEventListener("scroll", () => $(".top").classList.toggle("solid", scrollY > 40), { passive: true });
 
   /* ---------- PWA ---------- */
