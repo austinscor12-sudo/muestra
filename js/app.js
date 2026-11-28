@@ -131,57 +131,114 @@
 
   /* ---------- Paneles ---------- */
   const ov = $("#ov"), pn = $("#pn");
-  const open = html => { pn.innerHTML = `<button class="x" data-x>✕</button>` + html; ov.classList.add("on"); document.body.classList.add("lock"); refresh(); };
-  const close = () => { ov.classList.remove("on"); document.body.classList.remove("lock"); refresh(); };
+  const open = (html, isCinema = false) => {
+    pn.classList.toggle("cinema", isCinema);
+    pn.innerHTML = `<button class="x" data-x>✕</button>` + html;
+    ov.classList.add("on");
+    document.body.classList.add("lock");
+    refresh();
+  };
+  const close = () => {
+    ov.classList.remove("on");
+    pn.classList.remove("cinema");
+    document.body.classList.remove("lock");
+    refresh();
+  };
   ov.onclick = e => { if (e.target === ov || e.target.hasAttribute("data-x")) close(); };
 
-  /* ---------- Armador Visual de Taco ---------- */
-  function protSVG(id) {
+  /* ---------- Piezas de Proteína que caen del cielo ---------- */
+  function protPieces(id) {
     if (id === "cerdo") {
-      return `<g fill="#c96f3b" stroke="#7d3b18" stroke-width="2">
-        <path d="M92 135c16-18 42-22 64-12 18-12 46-12 66 2 18-8 38 0 46 14H86c2-2 4-3 6-4z"/>
-        <path d="M112 126c14-10 34-10 48 0M168 124c16-12 36-10 52 2M135 136c22-8 56-8 82 2" fill="none" stroke="#e89b68" stroke-width="2.5" stroke-linecap="round"/>
-      </g>`;
+      return `
+        <g class="fpiece" style="--stagger:0ms;--r0:-24deg;--r1:4deg">
+          <path d="M96 154c18-22 44-24 64-10l-12 22H96z" fill="#c96f3b" stroke="#7d3b18" stroke-width="2.2"/>
+          <path d="M112 146c14-10 30-10 42 0" fill="none" stroke="#f0ab7d" stroke-width="2.5" stroke-linecap="round"/>
+        </g>
+        <g class="fpiece" style="--stagger:65ms;--r0:20deg;--r1:-3deg">
+          <path d="M150 142c24-18 54-16 74 4l-16 20h-62z" fill="#d97d48" stroke="#7d3b18" stroke-width="2.2"/>
+          <path d="M168 138c16-8 34-8 48 2" fill="none" stroke="#f5be98" stroke-width="2.5" stroke-linecap="round"/>
+        </g>
+        <g class="fpiece" style="--stagger:130ms;--r0:-16deg;--r1:2deg">
+          <path d="M214 146c22-14 48-10 66 10l-14 14h-56z" fill="#bf6330" stroke="#7d3b18" stroke-width="2.2"/>
+          <path d="M230 144c14-6 28-4 38 4" fill="none" stroke="#e89b68" stroke-width="2.2" stroke-linecap="round"/>
+        </g>`;
     }
     if (id === "pollo") {
-      return `<g fill="#eab159" stroke="#9e6619" stroke-width="2">
-        <rect x="96" y="114" width="44" height="16" rx="8" transform="rotate(-12 118 122)"/>
-        <rect x="136" y="108" width="48" height="17" rx="8" transform="rotate(6 160 116)"/>
-        <rect x="180" y="110" width="46" height="16" rx="8" transform="rotate(-7 203 118)"/>
-        <rect x="216" y="116" width="42" height="16" rx="8" transform="rotate(11 237 124)"/>
-        <path d="M108 119h18M150 115h20M192 116h18" stroke="#78470c" stroke-width="2.4" stroke-linecap="round"/>
-      </g>`;
+      return `
+        <g class="fpiece" style="--stagger:0ms;--r0:-28deg;--r1:5deg">
+          <rect x="98" y="132" width="54" height="21" rx="10" transform="rotate(-11 125 142)" fill="#eab159" stroke="#9e6619" stroke-width="2.2"/>
+          <path d="M110 139h24" stroke="#78470c" stroke-width="2.6" stroke-linecap="round"/>
+        </g>
+        <g class="fpiece" style="--stagger:60ms;--r0:24deg;--r1:-4deg">
+          <rect x="148" y="125" width="60" height="22" rx="11" transform="rotate(6 178 136)" fill="#f2bf6b" stroke="#9e6619" stroke-width="2.2"/>
+          <path d="M162 133h28" stroke="#78470c" stroke-width="2.6" stroke-linecap="round"/>
+        </g>
+        <g class="fpiece" style="--stagger:120ms;--r0:-20deg;--r1:3deg">
+          <rect x="202" y="127" width="58" height="21" rx="10" transform="rotate(-7 231 137)" fill="#e3a549" stroke="#9e6619" stroke-width="2.2"/>
+          <path d="M216 135h26" stroke="#78470c" stroke-width="2.6" stroke-linecap="round"/>
+        </g>
+        <g class="fpiece" style="--stagger:175ms;--r0:26deg;--r1:-2deg">
+          <rect x="250" y="135" width="50" height="20" rx="10" transform="rotate(12 275 145)" fill="#eab159" stroke="#9e6619" stroke-width="2.2"/>
+        </g>`;
     }
     if (id === "matambre") {
-      return `<g fill="#9e5332" stroke="#592813" stroke-width="2">
-        <path d="M90 134c10-20 34-26 56-18 22-12 52-10 72 4 18-8 38-2 48 14z"/>
-        <path d="M98 124c22-10 46-8 66 2M172 122c22-10 46-8 68 4" fill="none" stroke="#f0c999" stroke-width="3.2" stroke-linecap="round"/>
-      </g>`;
+      return `
+        <g class="fpiece" style="--stagger:0ms;--r0:-22deg;--r1:4deg">
+          <path d="M94 156c14-24 44-30 70-18l-10 24H94z" fill="#a85332" stroke="#592813" stroke-width="2.2"/>
+          <path d="M104 144c22-10 42-8 56 2" fill="none" stroke="#f5d2a4" stroke-width="3.6" stroke-linecap="round"/>
+        </g>
+        <g class="fpiece" style="--stagger:70ms;--r0:18deg;--r1:-3deg">
+          <path d="M156 142c28-18 62-16 84 4l-14 20h-74z" fill="#b85f3c" stroke="#592813" stroke-width="2.2"/>
+          <path d="M168 136c24-10 48-8 64 4" fill="none" stroke="#f5d2a4" stroke-width="3.6" stroke-linecap="round"/>
+        </g>
+        <g class="fpiece" style="--stagger:140ms;--r0:-19deg;--r1:3deg">
+          <path d="M226 146c22-14 48-8 64 12l-16 12h-52z" fill="#964627" stroke="#592813" stroke-width="2.2"/>
+          <path d="M236 142c16-6 32-4 44 4" fill="none" stroke="#f5d2a4" stroke-width="3.2" stroke-linecap="round"/>
+        </g>`;
     }
     if (id === "veggie") {
-      return `<g stroke-width="2">
-        <ellipse cx="122" cy="122" rx="18" ry="11" fill="#8d6e63" stroke="#4e342e" transform="rotate(-12 122 122)"/>
-        <ellipse cx="234" cy="122" rx="18" ry="11" fill="#8d6e63" stroke="#4e342e" transform="rotate(14 234 122)"/>
-        <path d="M138 116c16-12 34-12 48 0" fill="none" stroke="#e53935" stroke-width="8" stroke-linecap="round"/>
-        <path d="M174 114c16-12 34-12 48 2" fill="none" stroke="#fb8c00" stroke-width="8" stroke-linecap="round"/>
-        <circle cx="158" cy="126" r="10" fill="#43a047" stroke="#1b5e20"/>
-        <circle cx="202" cy="126" r="10" fill="#43a047" stroke="#1b5e20"/>
-      </g>`;
+      return `
+        <g class="fpiece" style="--stagger:0ms;--r0:-30deg;--r1:5deg">
+          <ellipse cx="128" cy="144" rx="24" ry="14" fill="#8d6e63" stroke="#4e342e" stroke-width="2.2" transform="rotate(-12 128 144)"/>
+          <ellipse cx="128" cy="142" rx="14" ry="7" fill="#bcaaa4"/>
+        </g>
+        <g class="fpiece" style="--stagger:55ms;--r0:22deg;--r1:-4deg">
+          <path d="M148 136c22-16 46-16 64 2" fill="none" stroke="#e53935" stroke-width="10" stroke-linecap="round"/>
+        </g>
+        <g class="fpiece" style="--stagger:110ms;--r0:-20deg;--r1:3deg">
+          <path d="M196 134c22-16 46-14 64 4" fill="none" stroke="#fb8c00" stroke-width="10" stroke-linecap="round"/>
+        </g>
+        <g class="fpiece" style="--stagger:165ms;--r0:28deg;--r1:-3deg">
+          <ellipse cx="274" cy="144" rx="22" ry="13" fill="#8d6e63" stroke="#4e342e" stroke-width="2.2" transform="rotate(14 274 144)"/>
+          <circle cx="176" cy="148" r="12" fill="#43a047" stroke="#1b5e20" stroke-width="2"/>
+          <circle cx="228" cy="148" r="12" fill="#43a047" stroke="#1b5e20" stroke-width="2"/>
+        </g>`;
     }
     // carne (default)
-    return `<g fill="#6d3319" stroke="#3d1909" stroke-width="2">
-      <rect x="94" y="114" width="46" height="17" rx="8" transform="rotate(-10 117 122)"/>
-      <rect x="134" y="107" width="52" height="18" rx="8" transform="rotate(5 160 116)"/>
-      <rect x="182" y="109" width="48" height="17" rx="8" transform="rotate(-6 206 117)"/>
-      <rect x="218" y="116" width="42" height="17" rx="8" transform="rotate(12 239 124)"/>
-      <path d="M106 120h20M148 114h24M194 115h20" stroke="#9c5230" stroke-width="2.2" stroke-linecap="round"/>
-    </g>`;
+    return `
+      <g class="fpiece" style="--stagger:0ms;--r0:-26deg;--r1:4deg">
+        <rect x="98" y="132" width="56" height="21" rx="10" transform="rotate(-10 126 142)" fill="#7a3b1e" stroke="#3d1909" stroke-width="2.2"/>
+        <path d="M110 139h26" stroke="#a85c38" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+      <g class="fpiece" style="--stagger:60ms;--r0:22deg;--r1:-4deg">
+        <rect x="148" y="124" width="62" height="22" rx="11" transform="rotate(5 179 135)" fill="#8a4424" stroke="#3d1909" stroke-width="2.2"/>
+        <path d="M162 132h30" stroke="#b56742" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+      <g class="fpiece" style="--stagger:120ms;--r0:-22deg;--r1:3deg">
+        <rect x="204" y="126" width="58" height="21" rx="10" transform="rotate(-6 233 136)" fill="#6d3319" stroke="#3d1909" stroke-width="2.2"/>
+        <path d="M218 134h26" stroke="#a85c38" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+      <g class="fpiece" style="--stagger:180ms;--r0:25deg;--r1:-3deg">
+        <rect x="252" y="134" width="50" height="21" rx="10" transform="rotate(11 277 144)" fill="#7a3b1e" stroke="#3d1909" stroke-width="2.2"/>
+      </g>`;
   }
 
+  /* ---------- Armador Cinemático de Tacos ---------- */
   function openTacoBuilder(p) {
     const TB = N.tacoBuilder;
     let prot = TB.rellenos[0].id;
-    const topsSel = new Set(), salsasSel = new Set();
+    const topsSel = new Set(["repollo", "choclo"]);
+    const salsasSel = new Set(["criolla"]);
     let qy = 1;
 
     const getProt = () => TB.rellenos.find(x => x.id === prot) || TB.rellenos[0];
@@ -194,145 +251,282 @@
     const totalPrice = () => (p.precio + extraUnit()) * qy;
 
     open(`
-      <div class="tstage">
-        <svg viewBox="0 0 360 215" aria-label="Vista previa de tu taco">
-          <defs>
-            <linearGradient id="tortillaBack" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#f6cf76"/>
-              <stop offset="100%" stop-color="#c9882c"/>
-            </linearGradient>
-            <linearGradient id="tortillaFront" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#fad986"/>
-              <stop offset="65%" stop-color="#e5a943"/>
-              <stop offset="100%" stop-color="#b8761e"/>
-            </linearGradient>
-          </defs>
-          <!-- Sombra base -->
-          <ellipse cx="180" cy="195" rx="126" ry="12" fill="rgba(0,0,0,0.45)"/>
-          <!-- Tortilla trasera -->
-          <path d="M56 146 C56 50, 304 50, 304 146 Z" fill="url(#tortillaBack)" stroke="#9c6216" stroke-width="2.5"/>
-          <path d="M68 144 C68 64, 292 64, 292 144 Z" fill="#b57622" opacity="0.35"/>
+      <header class="cnav">
+        <button class="cbtn-ic sq" data-x aria-label="Cerrar">✕</button>
+        <div class="cnav-t">
+          <small>TAKI'S TACOS · STUDIO</small>
+          <b>Armá tu Taco en vivo</b>
+        </div>
+        <button class="cbtn-ic" id="replayBtn">🎬 Repetir caída</button>
+      </header>
 
-          <!-- Relleno principal (proteína) -->
-          <g id="tacoProt" class="tprot drop">${protSVG(prot)}</g>
+      <div class="cmain">
+        <div class="cleft">
+          <div class="cstage">
+            <div class="cstage-grid"></div>
+            <svg viewBox="0 0 400 245" aria-label="Vista previa interactiva de tu taco">
+              <defs>
+                <linearGradient id="tBack" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f7d37c"/>
+                  <stop offset="100%" stop-color="#c48126"/>
+                </linearGradient>
+                <linearGradient id="tFront" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#fce094"/>
+                  <stop offset="62%" stop-color="#e6a83e"/>
+                  <stop offset="100%" stop-color="#b57119"/>
+                </linearGradient>
+              </defs>
 
-          <!-- Lechuga -->
-          <g class="tlayer" data-ing="lechuga">
-            <path d="M84 126c6-16 22-22 36-12 10-14 30-14 40 0 12-14 32-14 42 0 12-12 30-12 40 2 14-8 28 0 34 12H84z" fill="#52b749" stroke="#246b1e" stroke-width="2"/>
-            <path d="M98 119c8-8 18-8 26 0M142 117c8-8 20-8 28 0M188 118c8-8 20-8 28 0M232 120c8-6 16-6 22 0" fill="none" stroke="#8ce384" stroke-width="2.2" stroke-linecap="round"/>
-          </g>
+              <!-- Sombra en mesa -->
+              <ellipse cx="200" cy="224" rx="146" ry="14" fill="rgba(0,0,0,0.55)"/>
 
-          <!-- Repollo morado -->
-          <g class="tlayer" data-ing="repollo" fill="none" stroke-linecap="round">
-            <path d="M96 116c14-16 32-16 46-2" stroke="#8e24aa" stroke-width="5"/>
-            <path d="M132 108c18-16 38-14 54 2" stroke="#ab47bc" stroke-width="5"/>
-            <path d="M174 108c18-16 38-14 54 2" stroke="#7b1fa2" stroke-width="5"/>
-            <path d="M214 114c16-14 32-12 44 2" stroke="#ba68c8" stroke-width="4.5"/>
-            <path d="M116 114c16-10 34-10 48 0M162 112c18-10 36-10 52 0" stroke="#e1bee7" stroke-width="2"/>
-          </g>
+              <g id="tacoRig" class="shell-enter">
+                <!-- Tortilla trasera -->
+                <path d="M56 168 C56 56, 344 56, 344 168 Z" fill="url(#tBack)" stroke="#965c12" stroke-width="2.8"/>
+                <path d="M70 165 C70 72, 330 72, 330 165 Z" fill="#b3731e" opacity="0.34"/>
 
-          <!-- Tomate en cubos -->
-          <g class="tlayer" data-ing="tomate">
-            <rect x="114" y="98" width="17" height="15" rx="4" fill="#e52421" stroke="#8e0e0c" stroke-width="1.8" transform="rotate(-14 122 105)"/>
-            <rect x="156" y="92" width="18" height="16" rx="4" fill="#f44336" stroke="#8e0e0c" stroke-width="1.8" transform="rotate(8 165 100)"/>
-            <rect x="196" y="94" width="17" height="15" rx="4" fill="#e52421" stroke="#8e0e0c" stroke-width="1.8" transform="rotate(-9 204 101)"/>
-            <rect x="232" y="101" width="16" height="14" rx="4" fill="#f44336" stroke="#8e0e0c" stroke-width="1.8" transform="rotate(14 240 108)"/>
-            <circle cx="120" cy="103" r="1.5" fill="#ffcdd2"/><circle cx="163" cy="98" r="1.5" fill="#ffcdd2"/><circle cx="202" cy="99" r="1.5" fill="#ffcdd2"/>
-          </g>
+                <!-- Capa 1: Proteína (piezas que caen del cielo) -->
+                <g id="tacoProt" class="flayer on">${protPieces(prot)}</g>
 
-          <!-- Choclo -->
-          <g class="tlayer" data-ing="choclo" fill="#ffd54f" stroke="#b27b00" stroke-width="1.4">
-            <circle cx="112" cy="112" r="4.5"/><circle cx="126" cy="106" r="4.5"/><circle cx="144" cy="111" r="4.5"/>
-            <circle cx="162" cy="105" r="4.5"/><circle cx="178" cy="110" r="4.5"/><circle cx="194" cy="104" r="4.5"/>
-            <circle cx="212" cy="110" r="4.5"/><circle cx="228" cy="106" r="4.5"/><circle cx="244" cy="113" r="4.5"/>
-          </g>
+                <!-- Capa 2: Lechuga -->
+                <g class="flayer" data-ing="lechuga">
+                  <path class="fpiece" style="--stagger:0ms;--r0:-18deg" d="M84 146c10-20 30-26 48-12 14-16 38-16 52 0H84z" fill="#52b749" stroke="#246b1e" stroke-width="2.2"/>
+                  <path class="fpiece" style="--stagger:65ms;--r0:16deg" d="M172 144c16-18 42-18 58 0 16-16 42-14 56 2 14-8 26 0 32 10H172z" fill="#46a63e" stroke="#246b1e" stroke-width="2.2"/>
+                  <path class="fpiece" style="--stagger:110ms;--r0:-10deg" d="M102 138c12-9 26-9 38 0M194 136c14-9 30-9 44 0M254 139c12-8 24-8 34 0" fill="none" stroke="#98eb90" stroke-width="2.4" stroke-linecap="round"/>
+                </g>
 
-          <!-- Cebolla morada -->
-          <g class="tlayer" data-ing="cebolla" fill="none" stroke="#ce93d8" stroke-width="3" stroke-linecap="round">
-            <path d="M118 102c8-9 22-9 30 0"/>
-            <path d="M168 98c10-9 24-9 34 0"/>
-            <path d="M214 103c8-8 20-8 28 0"/>
-          </g>
+                <!-- Capa 3: Repollo morado -->
+                <g class="flayer" data-ing="repollo" fill="none" stroke-linecap="round">
+                  <path class="fpiece" style="--stagger:0ms;--r0:-25deg" d="M98 134c18-20 40-20 58-2" stroke="#8e24aa" stroke-width="6"/>
+                  <path class="fpiece" style="--stagger:55ms;--r0:20deg" d="M144 124c22-20 46-18 66 2" stroke="#ab47bc" stroke-width="6"/>
+                  <path class="fpiece" style="--stagger:110ms;--r0:-22deg" d="M196 124c22-20 46-18 66 2" stroke="#7b1fa2" stroke-width="6"/>
+                  <path class="fpiece" style="--stagger:165ms;--r0:18deg" d="M244 132c18-18 38-16 52 2" stroke="#ba68c8" stroke-width="5.5"/>
+                  <path class="fpiece" style="--stagger:190ms;--r0:-12deg" d="M122 130c20-12 42-12 58 0M182 128c22-12 44-12 62 0" stroke="#e1bee7" stroke-width="2.2"/>
+                </g>
 
-          <!-- Queso rallado -->
-          <g class="tlayer" data-ing="queso" fill="none" stroke="#ffe082" stroke-width="3.5" stroke-linecap="round">
-            <path d="M106 116l18-8M132 108l20 6M158 112l18-9M184 105l22 7M212 112l18-8M236 108l16 7"/>
-          </g>
+                <!-- Capa 4: Tomate en cubos -->
+                <g class="flayer" data-ing="tomate">
+                  <g class="fpiece" style="--stagger:0ms;--r0:-35deg">
+                    <rect x="116" y="114" width="21" height="19" rx="5" fill="#e52421" stroke="#8e0e0c" stroke-width="2" transform="rotate(-14 126 123)"/>
+                    <circle cx="123" cy="120" r="2" fill="#ffcdd2"/>
+                  </g>
+                  <g class="fpiece" style="--stagger:60ms;--r0:28deg">
+                    <rect x="166" y="106" width="22" height="20" rx="5" fill="#f44336" stroke="#8e0e0c" stroke-width="2" transform="rotate(9 177 116)"/>
+                    <circle cx="174" cy="113" r="2" fill="#ffcdd2"/>
+                  </g>
+                  <g class="fpiece" style="--stagger:120ms;--r0:-28deg">
+                    <rect x="216" y="108" width="21" height="19" rx="5" fill="#e52421" stroke="#8e0e0c" stroke-width="2" transform="rotate(-8 226 117)"/>
+                    <circle cx="223" cy="114" r="2" fill="#ffcdd2"/>
+                  </g>
+                  <g class="fpiece" style="--stagger:175ms;--r0:32deg">
+                    <rect x="260" y="116" width="20" height="18" rx="5" fill="#f44336" stroke="#8e0e0c" stroke-width="2" transform="rotate(15 270 125)"/>
+                  </g>
+                </g>
 
-          <!-- Salsas -->
-          <g class="tlayer" data-ing="guacamole" fill="none" stroke="#66bb6a" stroke-width="5.5" stroke-linecap="round">
-            <path d="M104 108c12-10 22 6 34-4s22 6 34-4 22 6 34-4 22 6 34-4"/>
-          </g>
-          <g class="tlayer" data-ing="criolla" fill="none" stroke="#43a047" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="6 7">
-            <path d="M110 104c24-10 48-10 72 0s48 10 68 0"/>
-          </g>
-          <g class="tlayer" data-ing="alioli" fill="none" stroke="#fff8e1" stroke-width="5" stroke-linecap="round">
-            <path d="M108 112c14-8 24 6 38-2s24 6 38-2 24 6 36-2"/>
-          </g>
-          <g class="tlayer" data-ing="picante" fill="none" stroke="#ff1744" stroke-width="4.5" stroke-linecap="round">
-            <path d="M112 102c12-8 20 6 32-2s20 6 32-2 20 6 32-2 20 6 30-2"/>
-          </g>
+                <!-- Capa 5: Choclo dulce -->
+                <g class="flayer" data-ing="choclo" fill="#ffd54f" stroke="#b27b00" stroke-width="1.6">
+                  <g class="fpiece" style="--stagger:0ms;--r0:-30deg"><circle cx="116" cy="128" r="5.5"/><circle cx="134" cy="121" r="5.5"/><circle cx="154" cy="127" r="5.5"/></g>
+                  <g class="fpiece" style="--stagger:65ms;--r0:25deg"><circle cx="176" cy="120" r="5.5"/><circle cx="196" cy="126" r="5.5"/><circle cx="216" cy="119" r="5.5"/></g>
+                  <g class="fpiece" style="--stagger:130ms;--r0:-25deg"><circle cx="238" cy="126" r="5.5"/><circle cx="258" cy="121" r="5.5"/><circle cx="276" cy="129" r="5.5"/></g>
+                </g>
 
-          <!-- Tortilla delantera -->
-          <path d="M48 142 C92 124, 268 124, 312 142 C312 182, 254 195, 180 195 C106 195, 48 182, 48 142 Z" fill="url(#tortillaFront)" stroke="#9c6216" stroke-width="2.5"/>
-          <path d="M56 144 C98 128, 262 128, 304 144" fill="none" stroke="#ffecb3" stroke-width="2" opacity="0.75"/>
-          <!-- Tostaditos de la masa -->
-          <g fill="#a66819" opacity="0.45">
-            <circle cx="105" cy="162" r="3"/><circle cx="148" cy="174" r="4"/><circle cx="195" cy="158" r="3.5"/>
-            <circle cx="238" cy="172" r="3"/><circle cx="265" cy="156" r="2.5"/><circle cx="132" cy="152" r="2.5"/>
-          </g>
-        </svg>
-        <div class="tbadge" id="tBadge">Taco de <b>Carne</b> · Tocá los ingredientes</div>
+                <!-- Capa 6: Cebolla morada -->
+                <g class="flayer" data-ing="cebolla" fill="none" stroke="#ce93d8" stroke-width="3.6" stroke-linecap="round">
+                  <path class="fpiece" style="--stagger:0ms;--r0:-24deg" d="M122 118c10-12 28-12 38 0"/>
+                  <path class="fpiece" style="--stagger:70ms;--r0:22deg" d="M180 113c12-12 30-12 42 0"/>
+                  <path class="fpiece" style="--stagger:140ms;--r0:-20deg" d="M236 119c10-11 26-11 36 0"/>
+                </g>
+
+                <!-- Capa 7: Queso rallado -->
+                <g class="flayer" data-ing="queso" fill="none" stroke="#ffe082" stroke-width="4.2" stroke-linecap="round">
+                  <path class="fpiece" style="--stagger:0ms;--r0:-22deg" d="M110 132l24-10M142 122l26 8"/>
+                  <path class="fpiece" style="--stagger:65ms;--r0:20deg" d="M174 128l24-11M206 119l28 9"/>
+                  <path class="fpiece" style="--stagger:130ms;--r0:-18deg" d="M240 128l24-10M268 122l20 9"/>
+                </g>
+
+                <!-- Capa 8: Salsas -->
+                <g class="flayer" data-ing="guacamole" fill="none" stroke="#66bb6a" stroke-width="6.5" stroke-linecap="round">
+                  <path class="fpiece" style="--stagger:0ms;--r0:-12deg" d="M108 122c15-12 28 8 42-4s28 8 42-4 28 8 42-4 28 8 42-4"/>
+                </g>
+                <g class="flayer" data-ing="criolla" fill="none" stroke="#43a047" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="7 8">
+                  <path class="fpiece" style="--stagger:0ms;--r0:10deg" d="M114 117c28-12 56-12 84 0s56 12 80 0"/>
+                </g>
+                <g class="flayer" data-ing="alioli" fill="none" stroke="#fff8e1" stroke-width="6" stroke-linecap="round">
+                  <path class="fpiece" style="--stagger:0ms;--r0:-10deg" d="M112 127c18-10 30 8 46-2s30 8 46-2 30 8 44-2"/>
+                </g>
+                <g class="flayer" data-ing="picante" fill="none" stroke="#ff1744" stroke-width="5.5" stroke-linecap="round">
+                  <path class="fpiece" style="--stagger:0ms;--r0:14deg" d="M118 114c15-10 25 8 40-2s25 8 40-2 25 8 38-2"/>
+                </g>
+
+                <!-- Tortilla delantera -->
+                <path d="M46 164 C98 142, 302 142, 354 164 C354 210, 286 225, 200 225 C114 225, 46 210, 46 164 Z" fill="url(#tFront)" stroke="#965c12" stroke-width="2.8"/>
+                <path d="M56 166 C106 147, 294 147, 344 166" fill="none" stroke="#ffecb3" stroke-width="2.4" opacity="0.8"/>
+
+                <!-- Tostaditos artesanales de la masa -->
+                <g fill="#9e6014" opacity="0.45">
+                  <circle cx="112" cy="186" r="3.6"/><circle cx="162" cy="200" r="4.5"/><circle cx="216" cy="182" r="4"/>
+                  <circle cx="268" cy="198" r="3.8"/><circle cx="302" cy="180" r="3"/><circle cx="144" cy="174" r="3"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Vista Previa Detallada en Vivo -->
+          <div class="chud">
+            <div class="chud-top">
+              <b id="hudTitle">Taco de Carne</b>
+              <span>${TB.porcion || "Porción x2"}</span>
+            </div>
+            <div class="chud-tags" id="hudTags"></div>
+          </div>
+        </div>
+
+        <div class="cright">
+          <div class="cbody">
+            <div>
+              <div class="csec-hd"><small>1 · Proteína principal</small><span>Elegí 1 base</span></div>
+              <div class="cgrid">
+                ${TB.rellenos.map((r, i) => `
+                  <button class="ccard${i === 0 ? " on" : ""}" data-prot="${r.id}">
+                    <div class="ccard-top"><span class="cdot" style="background:${r.color}"></span></div>
+                    <b>${r.n}</b>
+                    <small>${r.d}</small>
+                    <em>${r.p ? "+" + money(r.p) : "Incluido"}</em>
+                  </button>`).join("")}
+              </div>
+            </div>
+
+            <div>
+              <div class="csec-hd"><small>2 · Vegetales & Toppings</small><span>Tocá para sumar</span></div>
+              <div class="cgrid">
+                ${TB.toppings.map(t => `
+                  <button class="ccard${topsSel.has(t.id) ? " on" : ""}" data-top="${t.id}">
+                    <div class="ccard-top"><span class="cdot" style="background:${t.color}"></span></div>
+                    <b>${t.n}</b>
+                    <small>${t.d}</small>
+                    <em>${t.p ? "+" + money(t.p) : "Sin cargo"}</em>
+                  </button>`).join("")}
+              </div>
+            </div>
+
+            <div>
+              <div class="csec-hd"><small>3 · Salsas de la casa</small><span>Toque final</span></div>
+              <div class="cgrid">
+                ${TB.salsas.map(s => `
+                  <button class="ccard${salsasSel.has(s.id) ? " on" : ""}" data-salsa="${s.id}">
+                    <div class="ccard-top"><span class="cdot" style="background:${s.color}"></span></div>
+                    <b>${s.n}</b>
+                    <small>${s.d}</small>
+                    <em>${s.p ? "+" + money(s.p) : "Sin cargo"}</em>
+                  </button>`).join("")}
+              </div>
+            </div>
+
+            <div>
+              <div class="csec-hd"><small>4 · Aclaraciones para cocina</small><span>Opcional</span></div>
+              <textarea class="inp" id="nota" rows="2" placeholder="Ej: salsa aparte, bien picante, sin sal…"></textarea>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div class="pb">
-        <div><h3>${p.nombre}</h3><p class="mu">${p.desc}</p></div>
+      <footer class="cfoot">
+        <div class="qty"><button data-q="-1">−</button><span id="q">1</span><button data-q="1">+</button></div>
+        <button class="btn" id="addTacoBtn">Agregar al pedido · <span id="pp">${money(totalPrice())}</span></button>
+      </footer>
+    `, true);
 
-        <div>
-          <small class="lb">1. Elegí tu relleno</small>
-          <div class="chips" id="protChips">
-            ${TB.rellenos.map((r, i) => `<button class="chip${i === 0 ? " on" : ""}" data-prot="${r.id}">${r.n}${r.p ? ` <small>+${money(r.p)}</small>` : ""}</button>`).join("")}
-          </div>
-        </div>
+    const rig = $("#tacoRig");
+    const bounceRig = (delay = 280) => {
+      setTimeout(() => {
+        rig.classList.remove("shell-enter", "impact");
+        void rig.offsetWidth;
+        rig.classList.add("impact");
+      }, delay);
+    };
 
-        <div>
-          <small class="lb">2. Vegetales y toppings</small>
-          <div class="chips" id="topChips">
-            ${TB.toppings.map(t => `<button class="chip" data-top="${t.id}">${t.n}${t.p ? ` <small>+${money(t.p)}</small>` : ""}</button>`).join("")}
-          </div>
-        </div>
+    const dropLayer = (layerEl) => {
+      if (!layerEl) return;
+      layerEl.classList.remove("on");
+      void layerEl.offsetWidth;
+      layerEl.classList.add("on");
+      bounceRig(300);
+    };
 
-        <div>
-          <small class="lb">3. Salsas</small>
-          <div class="chips" id="salsaChips">
-            ${TB.salsas.map(s => `<button class="chip" data-salsa="${s.id}">${s.n}${s.p ? ` <small>+${money(s.p)}</small>` : ""}</button>`).join("")}
-          </div>
-        </div>
+    const runCascade = () => {
+      rig.classList.remove("shell-enter", "impact");
+      pn.querySelectorAll(".flayer").forEach(l => l.classList.remove("on"));
+      void rig.offsetWidth;
+      rig.classList.add("shell-enter");
 
-        <div><small class="lb">Aclaraciones</small><textarea class="inp" id="nota" rows="2" placeholder="Ej: bien picante, sin sal…"></textarea></div>
-        <div class="row sp"><div class="qty"><button data-q="-1">−</button><span id="q">1</span><button data-q="1">+</button></div><b class="pr" id="pp">${money(p.precio)}</b></div>
-        <button class="btn full" id="addTacoBtn">Agregar taco al pedido</button>
-      </div>
-    `);
+      let step = 240;
+      setTimeout(() => {
+        const gProt = $("#tacoProt");
+        gProt.innerHTML = protPieces(prot);
+        dropLayer(gProt);
+      }, step);
+
+      [...topsSel, ...salsasSel].forEach(id => {
+        step += 170;
+        setTimeout(() => {
+          dropLayer(pn.querySelector(`.flayer[data-ing="${id}"]`));
+        }, step);
+      });
+    };
 
     const syncUI = () => {
       $("#q").textContent = qy;
       $("#pp").textContent = money(totalPrice());
-      const totIng = topsSel.size + salsasSel.size;
-      $("#tBadge").innerHTML = `Taco de <b>${getProt().n}</b> · ${totIng === 0 ? "Sumá vegetales o salsas" : totIng + (totIng === 1 ? " agregado" : " agregados")}`;
+      const prObj = getProt();
+      $("#hudTitle").textContent = `Taco de ${prObj.n}`;
+
+      const tags = [`<span class="ctag base">Base: ${prObj.n}</span>`];
+      topsSel.forEach(id => {
+        const it = TB.toppings.find(x => x.id === id);
+        if (it) tags.push(`<span class="ctag">${it.n} <button data-rm-top="${id}" aria-label="Quitar">×</button></span>`);
+      });
+      salsasSel.forEach(id => {
+        const it = TB.salsas.find(x => x.id === id);
+        if (it) tags.push(`<span class="ctag">${it.n} <button data-rm-salsa="${id}" aria-label="Quitar">×</button></span>`);
+      });
+      $("#hudTags").innerHTML = tags.join("");
     };
 
+    // Inicia automáticamente la cinemática de caída
+    syncUI();
+    runCascade();
+
     pn.onclick = e => {
+      if (e.target.id === "replayBtn") { runCascade(); return; }
+
       const b = e.target.closest("[data-q]");
       if (b) { qy = Math.max(1, qy + +b.dataset.q); syncUI(); return; }
 
       const prBtn = e.target.closest("[data-prot]");
-      if (prBtn && prBtn.dataset.prot !== prot) {
+      if (prBtn) {
         prot = prBtn.dataset.prot;
         pn.querySelectorAll("[data-prot]").forEach(c => c.classList.toggle("on", c.dataset.prot === prot));
-        const g = $("#tacoProt");
-        g.innerHTML = protSVG(prot);
-        g.classList.remove("drop"); void g.offsetWidth; g.classList.add("drop");
+        const gProt = $("#tacoProt");
+        gProt.innerHTML = protPieces(prot);
+        dropLayer(gProt);
+        syncUI(); return;
+      }
+
+      const rmTop = e.target.closest("[data-rm-top]");
+      if (rmTop) {
+        const id = rmTop.dataset.rmTop;
+        topsSel.delete(id);
+        pn.querySelector(`[data-top="${id}"]`)?.classList.remove("on");
+        pn.querySelector(`.flayer[data-ing="${id}"]`)?.classList.remove("on");
+        syncUI(); return;
+      }
+
+      const rmSalsa = e.target.closest("[data-rm-salsa]");
+      if (rmSalsa) {
+        const id = rmSalsa.dataset.rmSalsa;
+        salsasSel.delete(id);
+        pn.querySelector(`[data-salsa="${id}"]`)?.classList.remove("on");
+        pn.querySelector(`.flayer[data-ing="${id}"]`)?.classList.remove("on");
         syncUI(); return;
       }
 
@@ -342,8 +536,8 @@
         const active = !topsSel.has(id);
         active ? topsSel.add(id) : topsSel.delete(id);
         tpBtn.classList.toggle("on", active);
-        const layer = pn.querySelector(`.tlayer[data-ing="${id}"]`);
-        if (layer) layer.classList.toggle("on", active);
+        const layer = pn.querySelector(`.flayer[data-ing="${id}"]`);
+        active ? dropLayer(layer) : layer?.classList.remove("on");
         syncUI(); return;
       }
 
@@ -353,12 +547,12 @@
         const active = !salsasSel.has(id);
         active ? salsasSel.add(id) : salsasSel.delete(id);
         slBtn.classList.toggle("on", active);
-        const layer = pn.querySelector(`.tlayer[data-ing="${id}"]`);
-        if (layer) layer.classList.toggle("on", active);
+        const layer = pn.querySelector(`.flayer[data-ing="${id}"]`);
+        active ? dropLayer(layer) : layer?.classList.remove("on");
         syncUI(); return;
       }
 
-      if (e.target.id === "addTacoBtn") {
+      if (e.target.closest("#addTacoBtn")) {
         const nombresTops = [...topsSel].map(id => TB.toppings.find(x => x.id === id)?.n).filter(Boolean);
         const nombresSalsas = [...salsasSel].map(id => TB.salsas.find(x => x.id === id)?.n).filter(Boolean);
         const resumen = [getProt().n, ...nombresTops, ...nombresSalsas].join(" · ");

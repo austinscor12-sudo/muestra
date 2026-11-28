@@ -22,28 +22,29 @@ window.NEGOCIO = {
   instagram: "@takistacos.corrientes",
   envio: 3500,
 
-  // Configuración del Armador Visual de Tacos
+  // Configuración detallada del Armador Cinemático de Tacos
   tacoBuilder: {
+    porcion: "Porción x2 tacos artesanales",
     rellenos: [
-      { id: "carne",    n: "Carne",    p: 0 },
-      { id: "cerdo",    n: "Cerdo",    p: 0 },
-      { id: "pollo",    n: "Pollo",    p: 0 },
-      { id: "matambre", n: "Matambre", p: 500 },
-      { id: "veggie",   n: "Veggie",   p: 0 }
+      { id: "carne",    n: "Carne",    d: "Ternera braseada desmechada",  color: "#7a3b1e", p: 0 },
+      { id: "cerdo",    n: "Cerdo",    d: "Bondiola tierna a fuego lento", color: "#c96f3b", p: 0 },
+      { id: "pollo",    n: "Pollo",    d: "Pechuga grillada condimentada", color: "#eab159", p: 0 },
+      { id: "matambre", n: "Matambre", d: "Matambre tiernizado a la chapa",color: "#a85332", p: 500 },
+      { id: "veggie",   n: "Veggie",   d: "Salteado de vegetales asados",  color: "#43a047", p: 0 }
     ],
     toppings: [
-      { id: "repollo",  n: "Repollo morado", p: 0 },
-      { id: "choclo",   n: "Choclo",         p: 0 },
-      { id: "lechuga",  n: "Lechuga",        p: 0 },
-      { id: "tomate",   n: "Tomate",         p: 0 },
-      { id: "cebolla",  n: "Cebolla morada", p: 0 },
-      { id: "queso",    n: "Queso rallado",  p: 600 }
+      { id: "repollo",  n: "Repollo morado", d: "Juliana fresca crocante",   color: "#9c27b0", p: 0 },
+      { id: "choclo",   n: "Choclo dulce",   d: "Granos amarillos tiernos",  color: "#ffd54f", p: 0 },
+      { id: "lechuga",  n: "Lechuga",        d: "Hojas verdes frescas",      color: "#52b749", p: 0 },
+      { id: "tomate",   n: "Tomate",         d: "Cubos frescos sin semilla", color: "#e52421", p: 0 },
+      { id: "cebolla",  n: "Cebolla morada", d: "Aros finos encurtidos",    color: "#ce93d8", p: 0 },
+      { id: "queso",    n: "Queso rallado",  d: "Mix de quesos fundentes",   color: "#ffe082", p: 600 }
     ],
     salsas: [
-      { id: "guacamole", n: "Guacamole",     p: 500 },
-      { id: "criolla",   n: "Salsa criolla", p: 0 },
-      { id: "alioli",    n: "Salsa alioli",  p: 0 },
-      { id: "picante",   n: "Picante",       p: 0 }
+      { id: "guacamole", n: "Guacamole",     d: "Palta pisada, lima y cilantro", color: "#66bb6a", p: 500 },
+      { id: "criolla",   n: "Salsa criolla", d: "Clásica fresca de la casa",     color: "#43a047", p: 0 },
+      { id: "alioli",    n: "Salsa alioli",  d: "Cremosa suave al ajo asado",    color: "#fff8e1", p: 0 },
+      { id: "picante",   n: "Picante",       d: "Reducción de ajíes ahumados",   color: "#ff1744", p: 0 }
     ]
   },
 
@@ -56,7 +57,7 @@ window.NEGOCIO = {
       builder: "taco",
       precio: 9500,
       emoji: "🌮",
-      desc: "Elegí tu relleno (Carne, Cerdo, Pollo, Matambre o Veggie) y sumale vegetales y salsas en vivo."
+      desc: "Elegí tu relleno (Carne, Cerdo, Pollo, Matambre o Veggie) y mirá cómo se arma tu taco en vivo."
     },
     {
       id: "promo-burgers",
