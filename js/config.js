@@ -1,102 +1,49 @@
 // ============================================================
 //  ÚNICO ARCHIVO A EDITAR POR CADA NEGOCIO
-//  (además de manifest.webmanifest, <title> del index e /icons)
+//  (+ manifest.webmanifest, <title> del index e /icons)
 // ============================================================
 window.NEGOCIO = {
-  nombre: "TAKI'S TACOS",
-  eslogan: "Hamburguesas · Lomitos · Milas · Tacos",
-  logo: "img/logo.png",
+  nombre: "Taquería Don Pepe",
+  eslogan: "Sabor mexicano en Corrientes",
+  titulo: "TACOS",                  // palabra gigante detrás de la mesa
+  logo: "🌮",                       // emoji o ruta: "img/logo.png"
 
-  // Los 3 colores de la marca
-  colores: {
-    fondo:  "#111111",
-    acento: "#e52421",
-    texto:  "#fafaf8"
+  colores: { fondo: "#14100c", acento: "#f2b705", texto: "#f7efe2" },
+
+  whatsapp: "5493794000000",        // código país + área + número
+  direccion: "Av. Costanera 1234, Corrientes",
+  mapa: "https://maps.google.com/?q=Corrientes+Argentina",
+  horarios: "Mar a Dom · 20:00 a 00:30",
+  horariosSemana: ["20:00-00:30", null, "20:00-00:30", "20:00-00:30", "20:00-00:30", "20:00-01:00", "20:00-01:00"], // Dom a Sáb, null = cerrado
+  envio: 1500,                      // 0 = gratis
+
+  redes: {                          // dejá "" lo que no tenga
+    instagram: "@taqueriadonpepe",
+    tiktok: "@taqueriadonpepe",
+    facebook: "https://facebook.com/taqueriadonpepe"
   },
 
-  // Número real del local: "5493794902626" (dejá el tuyo mientras probás)
-  whatsapp: "5493794048564",
-  direccion: "Corrientes Capital, Argentina",
-  mapa: "https://www.google.com/maps/search/?api=1&query=Takis+Tacos+Corrientes",
-  horarios: "Martes a Domingos · desde 20:00 hs",
-  instagram: "@takistacos.corrientes",
-  envio: 3500,
+  info: "Tortillas hechas al momento, carne marinada por 24 horas y salsas caseras. Hace más de 5 años llevamos el sabor de México a cada mesa.",
+  destacados: ["Tortilla casera", "Delivery", "Retiro en local", "Salsas picantes"],
 
-  // Configuración detallada del Armador Cinemático de Tacos
-  tacoBuilder: {
-    porcion: "Porción x2 tacos artesanales",
-    rellenos: [
-      { id: "carne",    n: "Carne",    d: "Ternera braseada desmechada",  color: "#7a3b1e", p: 0 },
-      { id: "cerdo",    n: "Cerdo",    d: "Bondiola tierna a fuego lento", color: "#c96f3b", p: 0 },
-      { id: "pollo",    n: "Pollo",    d: "Pechuga grillada condimentada", color: "#eab159", p: 0 },
-      { id: "matambre", n: "Matambre", d: "Matambre tiernizado a la chapa",color: "#a85332", p: 500 },
-      { id: "veggie",   n: "Veggie",   d: "Salteado de vegetales asados",  color: "#43a047", p: 0 }
-    ],
-    toppings: [
-      { id: "repollo",  n: "Repollo morado", d: "Juliana fresca crocante",   color: "#9c27b0", p: 0 },
-      { id: "choclo",   n: "Choclo dulce",   d: "Granos amarillos tiernos",  color: "#ffd54f", p: 0 },
-      { id: "lechuga",  n: "Lechuga",        d: "Hojas verdes frescas",      color: "#52b749", p: 0 },
-      { id: "tomate",   n: "Tomate",         d: "Cubos frescos sin semilla", color: "#e52421", p: 0 },
-      { id: "cebolla",  n: "Cebolla morada", d: "Aros finos encurtidos",    color: "#ce93d8", p: 0 },
-      { id: "queso",    n: "Queso rallado",  d: "Mix de quesos fundentes",   color: "#ffe082", p: 600 }
-    ],
-    salsas: [
-      { id: "guacamole", n: "Guacamole",     d: "Palta pisada, lima y cilantro", color: "#66bb6a", p: 500 },
-      { id: "criolla",   n: "Salsa criolla", d: "Clásica fresca de la casa",     color: "#43a047", p: 0 },
-      { id: "alioli",    n: "Salsa alioli",  d: "Cremosa suave al ajo asado",    color: "#fff8e1", p: 0 },
-      { id: "picante",   n: "Picante",       d: "Reducción de ajíes ahumados",   color: "#ff1744", p: 0 }
-    ]
-  },
-
-  // Productos de la carta (los de arriba rotan en la portada)
-  productos: [
-    {
-      id: "tacos",
-      nombre: "Tacos (x2 unidades)",
-      tag: "Armá el tuyo",
-      builder: "taco",
-      precio: 9500,
-      emoji: "🌮",
-      desc: "Elegí tu relleno (Carne, Cerdo, Pollo, Matambre o Veggie) y mirá cómo se arma tu taco en vivo."
-    },
-    {
-      id: "promo-burgers",
-      nombre: "Promo 5 Hamburguesas",
-      tag: "Promo IG",
-      precio: 12000,
-      emoji: "🍔",
-      foto: "img/hamburguesa.png",
-      desc: "La promo clásica de Taki's: 5 hamburguesas completas ideales para compartir."
-    },
-    {
-      id: "hamburguesa",
-      nombre: "Hamburguesa Completa",
-      precio: 8500,
-      emoji: "🍔",
-      foto: "img/hamburguesa.png",
-      desc: "Medallón casero, cheddar fundido, lechuga, tomate, huevo y salsas de la casa."
-    },
-    {
-      id: "lomito",
-      nombre: "Lomito Completo",
-      precio: 11000,
-      emoji: "🥖",
-      foto: "img/lomito.png",
-      desc: "Lomo tierno a la plancha, jamón, queso, huevo, lechuga, tomate y papas."
-    },
-    {
-      id: "napolitana",
-      nombre: "Milanesa Napolitana",
-      precio: 12000,
-      emoji: "🥩",
-      foto: "img/napolitana.png",
-      desc: "Milanesa crocante con salsa de tomate, mozzarella gratinada y guarnición de papas."
-    }
-  ],
-
-  // Dom a Sáb (null = cerrado). Lunes cerrado según IG
-  horariosSemana: ["20:00-01:30", null, "20:00-01:30", "20:00-01:30", "20:00-01:30", "20:00-02:30", "20:00-02:30"],
-  resenas: null,
+  plato: true,                      // true = foto dentro de un plato redondo · false = imagen PNG sin fondo
   pagos: ["Efectivo", "Transferencia", "Tarjeta"],
-  extras: [{ n: "Bacon extra", p: 1200 }, { n: "Cheddar extra", p: 900 }, { n: "Huevo frito", p: 800 }, { n: "Papas extra", p: 2500 }]
+  extras: [{ n: "Guacamole", p: 1200 }, { n: "Queso extra", p: 900 }, { n: "Salsa brava", p: 400 }, { n: "Bebida 500ml", p: 1800 }],
+
+  // Los primeros 8 giran en la mesa. El resto aparece solo en la carta.
+  // color = tono del fondo cuando ese plato está al frente (opcional)
+  productos: [
+    { id: "pastor", nombre: "Tacos al Pastor", cat: "Tacos", precio: 8500, emoji: "🌮", foto: "img/pastor.png", color: "#c2410c", tag: "Más pedido",
+      desc: "Tres tacos de cerdo marinado al achiote con piña asada, cebolla y cilantro." },
+    { id: "birria", nombre: "Tacos de Birria", cat: "Tacos", precio: 9800, emoji: "🫕", foto: "img/birria.png", color: "#991b1b",
+      desc: "Carne estofada, queso fundido y consomé para mojar." },
+    { id: "pollo", nombre: "Tacos de Pollo", cat: "Tacos", precio: 7900, emoji: "🍗", foto: "img/pollo.png", color: "#a16207",
+      desc: "Pollo especiado con lechuga, crema y salsa verde." },
+    { id: "burrito", nombre: "Burrito Mixto", cat: "Burritos", precio: 9200, emoji: "🌯", foto: "img/burrito.png", color: "#4d7c0f",
+      desc: "Carne, pollo, arroz, porotos, queso y guacamole en tortilla grande." },
+    { id: "quesadilla", nombre: "Quesadilla", cat: "Otras cosas", precio: 7200, emoji: "🧀", foto: "img/quesadilla.png", color: "#b45309",
+      desc: "Tortilla de harina con mix de quesos y pico de gallo." },
+    { id: "nachos", nombre: "Nachos con Cheddar", cat: "Otras cosas", precio: 6800, emoji: "🍟", foto: "img/nachos.png", color: "#9a3412",
+      desc: "Totopos crocantes, cheddar, jalapeños y guacamole para compartir." }
+  ]
 };
