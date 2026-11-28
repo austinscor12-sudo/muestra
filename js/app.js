@@ -24,7 +24,7 @@
   $("#logo").innerHTML = /[./]/.test(N.logo) ? `<img src="${N.logo}" alt="">` : N.logo;
   $("#brand").textContent = N.nombre; $("#eslogan").textContent = N.eslogan; $("#titulo").textContent = N.titulo || N.nombre;
   function fit() { const h = $("#titulo"); h.style.fontSize = ""; const lim = h.parentNode.clientWidth * (innerWidth >= 900 ? 1.08 : .94), w = h.getBoundingClientRect().width; if (w > lim) h.style.fontSize = parseFloat(getComputedStyle(h).fontSize) * lim / w + "px"; }
-  fit(); addEventListener("resize", fit); addEventListener("load", fit);
+  fit(); addEventListener("resize", fit); addEventListener("load", fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 
   /* ---------- Estado ---------- */
   let cart = [], f = { entrega: "retiro", cliente: "", dir: "", ref: "", pago: PAGOS[0], hora: HORAS[0] };
