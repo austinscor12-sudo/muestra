@@ -3,49 +3,99 @@
 //  (además de manifest.webmanifest, <title> del index e /icons)
 // ============================================================
 window.NEGOCIO = {
-  nombre: "THE KING (DON JOSE)",
-  eslogan: "Hamburgueseria",
-  logo: "img/logo.png",                       // emoji, o ruta de imagen: "img/logo.png"
+  nombre: "TAKI'S TACOS",
+  eslogan: "Hamburguesas · Lomitos · Milas · Tacos",
+  logo: "img/logo.png",
 
   // Los 3 colores de la marca
   colores: {
-    fondo:  "#050505",
-    acento: "#e29064",
+    fondo:  "#111111",
+    acento: "#e52421",
     texto:  "#fafaf8"
   },
 
-  whatsapp: "5493794860604",        // código país + área + número, sin + ni espacios
-  direccion: "Av. Laprida, Av. Raul Alfonsin y, W3402 Corrientes",
-  mapa: "https://maps.app.goo.gl/cp1dm5BNCRK57HGD7",
-  horarios: "Lun a Dom · 07:00 a 05:00",
-  instagram: "@",
-  envio: 4000,                      // costo de delivery (0 = gratis)
+  // Número real del local: "5493794902626" (dejá el tuyo mientras probás)
+  whatsapp: "5493794048564",
+  direccion: "Corrientes Capital, Argentina",
+  mapa: "https://www.google.com/maps/search/?api=1&query=Takis+Tacos+Corrientes",
+  horarios: "Martes a Domingos · desde 20:00 hs",
+  instagram: "@takistacos.corrientes",
+  envio: 3500,
 
-  // 4 o 5 productos. Los de arriba salen en el fondo principal.
-  // foto: ruta en /img o URL. Si no hay foto, muestra el emoji.
-  productos: [
-    { id: "lomito", nombre: "Lomito", precio: 11000, emoji: "", foto: "img/lomito.png",
-      desc: "Carne smash 120g, cheddar, lechuga, tomate." },
-    { id: "merienda", nombre: "Jugo de naranja & Pastafrola", precio: 9800, emoji: "", foto: "img/merienda.png",
-      desc: "Jugos de naranja, pastafrola y tostadas." },
-    { id: "medialunas", nombre: "Medialunas", precio: 4000, emoji: "", foto: "img/medialunas.png",
-      desc: "Medialunas" },
-    { id: "napolitana", nombre: "Napolitana con papas", precio: 12000, emoji: "", foto: "img/napolitana.png",
-      desc: "Milanera napolitana con papas." },
-    { id: "hamburguesa", nombre: "Hamburguesa Completa", precio: 10000, emoji: "", foto: "img/hamburguesa.png",
-      desc: "Carne smash 120g, lechuga, tomate, huevo, fiambre, queso, pepino, cebolla." }
-  ],
-
-    horariosSemana: ["07:00-05:00", "07:00-05:00", "07:00-05:00", "07:00-05:00", "07:00-05:00", "07:00-05:00", "07:00-05:00"], // Dom a Sáb, null = cerrado
-    resenas: {
-    puntaje: 4.3, total: 16,
-    dist: { 5: 10, 4: 4, 3: 0, 2: 0, 1: 2 },
-    link: "https://search.google.com/local/writereview?placeid=XXXX",
-    comentarios: [
-      { autor: "Cliente de Google", texto: "Hermoso lugar muy rica las comidas buena atención" },
-      { autor: "J.", texto: "Muy buen servicio y atención" }
+  // Configuración del Armador Visual de Tacos
+  tacoBuilder: {
+    rellenos: [
+      { id: "carne",    n: "Carne",    p: 0 },
+      { id: "cerdo",    n: "Cerdo",    p: 0 },
+      { id: "pollo",    n: "Pollo",    p: 0 },
+      { id: "matambre", n: "Matambre", p: 500 },
+      { id: "veggie",   n: "Veggie",   p: 0 }
+    ],
+    toppings: [
+      { id: "repollo",  n: "Repollo morado", p: 0 },
+      { id: "choclo",   n: "Choclo",         p: 0 },
+      { id: "lechuga",  n: "Lechuga",        p: 0 },
+      { id: "tomate",   n: "Tomate",         p: 0 },
+      { id: "cebolla",  n: "Cebolla morada", p: 0 },
+      { id: "queso",    n: "Queso rallado",  p: 600 }
+    ],
+    salsas: [
+      { id: "guacamole", n: "Guacamole",     p: 500 },
+      { id: "criolla",   n: "Salsa criolla", p: 0 },
+      { id: "alioli",    n: "Salsa alioli",  p: 0 },
+      { id: "picante",   n: "Picante",       p: 0 }
     ]
   },
+
+  // Productos de la carta (los de arriba rotan en la portada)
+  productos: [
+    {
+      id: "tacos",
+      nombre: "Tacos (x2 unidades)",
+      tag: "Armá el tuyo",
+      builder: "taco",
+      precio: 9500,
+      emoji: "🌮",
+      desc: "Elegí tu relleno (Carne, Cerdo, Pollo, Matambre o Veggie) y sumale vegetales y salsas en vivo."
+    },
+    {
+      id: "promo-burgers",
+      nombre: "Promo 5 Hamburguesas",
+      tag: "Promo IG",
+      precio: 12000,
+      emoji: "🍔",
+      foto: "img/hamburguesa.png",
+      desc: "La promo clásica de Taki's: 5 hamburguesas completas ideales para compartir."
+    },
+    {
+      id: "hamburguesa",
+      nombre: "Hamburguesa Completa",
+      precio: 8500,
+      emoji: "🍔",
+      foto: "img/hamburguesa.png",
+      desc: "Medallón casero, cheddar fundido, lechuga, tomate, huevo y salsas de la casa."
+    },
+    {
+      id: "lomito",
+      nombre: "Lomito Completo",
+      precio: 11000,
+      emoji: "🥖",
+      foto: "img/lomito.png",
+      desc: "Lomo tierno a la plancha, jamón, queso, huevo, lechuga, tomate y papas."
+    },
+    {
+      id: "napolitana",
+      nombre: "Milanesa Napolitana",
+      precio: 12000,
+      emoji: "🥩",
+      foto: "img/napolitana.png",
+      desc: "Milanesa crocante con salsa de tomate, mozzarella gratinada y guarnición de papas."
+    }
+  ],
+
+  // Dom a Sáb (null = cerrado). Lunes cerrado según IG
+  horariosSemana: ["20:00-01:30", null, "20:00-01:30", "20:00-01:30", "20:00-01:30", "20:00-02:30", "20:00-02:30"],
+  resenas: null,
   pagos: ["Efectivo", "Transferencia", "Tarjeta"],
-  extras: [{ n: "Bacon extra", p: 1200 }, { n: "Cheddar extra", p: 900 }, { n: "Huevo frito", p: 800 }]
+  extras: [{ n: "Bacon extra", p: 1200 }, { n: "Cheddar extra", p: 900 }, { n: "Huevo frito", p: 800 }, { n: "Papas extra", p: 2500 }]
 };

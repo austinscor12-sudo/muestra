@@ -1,12 +1,12 @@
 {
-  "name": "Burger Lab",
-  "short_name": "Burger Lab",
-  "description": "Hamburguesas artesanales",
+  "name": "TAKI'S TACOS",
+  "short_name": "Taki's Tacos",
+  "description": "Hamburguesas, lomitos, milas y tacos en Corrientes",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#120d0a",
-  "theme_color": "#120d0a",
+  "background_color": "#111111",
+  "theme_color": "#111111",
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
